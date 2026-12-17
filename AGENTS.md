@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Icons come from lucide-react only (user's stack choice).
+- Temporary data lives in LocalStorage, always through `src/lib/storage.ts` and the stores built on it (`auth.tsx`, `destinations-store.ts`); never call `localStorage` in components, so the storage can later be swapped for a real backend in one place.
+- Client pages wrap their content in `SiteLayout` (navbar + footer); admin pages live under `src/routes/admin.*` and render inside `AdminShell`. Keeps the two areas separate.
+- Role checks go through `checkAccess` in `src/lib/access.ts`, never inline role comparisons, so the rule has one tested home.
+- Folders: `components/layout`, `components/common`, `components/destinations`, `components/auth`, `data`, `types`, `lib`. Add to these rather than restructuring; the user builds in stages and wants earlier structure kept.
